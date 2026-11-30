@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Authors>HMBSbige</Authors>
+    <IsPackable>false</IsPackable>
+    <Copyright>Copyright © HMBSbige</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/HMBSbige/RunAtStartup</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/HMBSbige/RunAtStartup</RepositoryUrl>
+    <PackageTags>startup;autostart;login;windows;linux;macos</PackageTags>
+    <!-- 命令行构建要生成文档文件才会报 IDE0005；包里也要带 XML 文档 -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+  </PropertyGroup>
+
+  <!-- 公开的测试类和测试方法不写 XML 注释；这里还读不到 IsTestProject -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DotNet.ReproducibleBuilds" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
