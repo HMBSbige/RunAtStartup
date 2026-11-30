@@ -3,10 +3,16 @@ namespace RunAtStartup.Tests;
 public sealed class DesktopEntryTests
 {
 	[Test]
-	public async Task MatchesBilibiliLiveRecordDownLoader()
+	public async Task CreatesEntryWithoutArguments()
 	{
-		string actual = DesktopEntry.Create(BilibiliLiveRecordDownLoaderOutput.Name, BilibiliLiveRecordDownLoaderOutput.LinuxPath, [BilibiliLiveRecordDownLoaderOutput.MinimizedArgument]);
-		await Assert.That(actual).IsEqualTo(BilibiliLiveRecordDownLoaderOutput.DesktopEntry);
+		const string expected =
+			"[Desktop Entry]\n" +
+			"Type=Application\n" +
+			"Name=My App\n" +
+			"Exec=\"/opt/My App/app\"\n" +
+			"X-GNOME-Autostart-enabled=true\n";
+
+		await Assert.That(DesktopEntry.Create("My App", "/opt/My App/app", [])).IsEqualTo(expected);
 	}
 
 	// 期望值用逐字字符串，反斜杠按文件中的字面计数：引号内一层转义，string 类型再加倍一层

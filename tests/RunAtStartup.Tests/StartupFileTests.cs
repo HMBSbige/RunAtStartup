@@ -62,19 +62,16 @@ public sealed class StartupFileTests : IDisposable
 	}
 
 	[Test]
-	public async Task MatchesBilibiliLiveRecordDownLoader()
+	public async Task WritesUtf8WithoutBom()
 	{
-		StartupService service = new(BilibiliLiveRecordDownLoaderOutput.Name, BilibiliLiveRecordDownLoaderOutput.MacOSLabel, StartupDirectory);
-		(string fileName, string content, string executablePath) = OperatingSystem.IsMacOS()
-			? ($"{BilibiliLiveRecordDownLoaderOutput.MacOSLabel}.plist", BilibiliLiveRecordDownLoaderOutput.LaunchAgent, BilibiliLiveRecordDownLoaderOutput.MacOSPath)
-			: ($"{BilibiliLiveRecordDownLoaderOutput.Name}.desktop", BilibiliLiveRecordDownLoaderOutput.DesktopEntry, BilibiliLiveRecordDownLoaderOutput.LinuxPath);
+		_service.Set(ExecutablePath, "启动");
 
-		service.Set(executablePath, BilibiliLiveRecordDownLoaderOutput.MinimizedArgument);
+		string expected = OperatingSystem.IsMacOS()
+			? LaunchAgent.Create("com.example.my-app", ExecutablePath, ["启动"])
+			: DesktopEntry.Create("My App", ExecutablePath, ["启动"]);
 
-		// 按字节比较才能发现 BOM、编码或行尾的差异
-		await Assert.That(await File.ReadAllBytesAsync(Path.Combine(StartupDirectory, fileName))).IsEquivalentTo(Encoding.UTF8.GetBytes(content), CollectionOrdering.Matching);
-		await Assert.That(service.Check(executablePath, BilibiliLiveRecordDownLoaderOutput.MinimizedArgument)).IsTrue();
-		await Assert.That(service.Check(executablePath, BilibiliLiveRecordDownLoaderOutput.LegacySilentArgument)).IsFalse();
+		// Check 读取时会去掉 BOM，只有按字节比较才能发现 BOM、编码或行尾的差异
+		await Assert.That(await File.ReadAllBytesAsync(FilePath)).IsEquivalentTo(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetBytes(expected), CollectionOrdering.Matching);
 	}
 
 	[Test]

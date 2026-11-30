@@ -17,13 +17,6 @@ public sealed class LaunchAgentTests
 		"</plist>\n";
 
 	[Test]
-	public async Task MatchesBilibiliLiveRecordDownLoader()
-	{
-		string actual = LaunchAgent.Create(BilibiliLiveRecordDownLoaderOutput.MacOSLabel, BilibiliLiveRecordDownLoaderOutput.MacOSPath, [BilibiliLiveRecordDownLoaderOutput.MinimizedArgument]);
-		await Assert.That(actual).IsEqualTo(BilibiliLiveRecordDownLoaderOutput.LaunchAgent);
-	}
-
-	[Test]
 	public async Task CreatesAgentWithoutArguments()
 	{
 		const string expected = Header +

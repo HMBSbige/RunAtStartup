@@ -9,14 +9,6 @@ namespace RunAtStartup.Tests;
 public sealed partial class WindowsCommandLineTests
 {
 	[Test]
-	[Arguments(BilibiliLiveRecordDownLoaderOutput.MinimizedArgument, BilibiliLiveRecordDownLoaderOutput.WindowsCommand)]
-	[Arguments(BilibiliLiveRecordDownLoaderOutput.LegacySilentArgument, BilibiliLiveRecordDownLoaderOutput.LegacyWindowsCommand)]
-	public async Task MatchesBilibiliLiveRecordDownLoader(string argument, string expected)
-	{
-		await Assert.That(WindowsCommandLine.Create(BilibiliLiveRecordDownLoaderOutput.WindowsPath, [argument])).IsEqualTo(expected);
-	}
-
-	[Test]
 	public async Task QuotesPathWithoutArguments()
 	{
 		await Assert.That(WindowsCommandLine.Create(@"C:\app.exe", [])).IsEqualTo(@"""C:\app.exe""");

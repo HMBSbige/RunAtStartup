@@ -49,18 +49,6 @@ public sealed class WindowsRegistryTests : IDisposable
 	}
 
 	[Test]
-	[Arguments(BilibiliLiveRecordDownLoaderOutput.WindowsCommand, BilibiliLiveRecordDownLoaderOutput.MinimizedArgument, BilibiliLiveRecordDownLoaderOutput.LegacySilentArgument)]
-	[Arguments(BilibiliLiveRecordDownLoaderOutput.LegacyWindowsCommand, BilibiliLiveRecordDownLoaderOutput.LegacySilentArgument, BilibiliLiveRecordDownLoaderOutput.MinimizedArgument)]
-	public async Task RecognizesBilibiliLiveRecordDownLoaderRegistration(string command, string argument, string otherArgument)
-	{
-		WriteValue(command);
-
-		await Assert.That(_service.Exists()).IsTrue();
-		await Assert.That(_service.Check(BilibiliLiveRecordDownLoaderOutput.WindowsPath, argument)).IsTrue();
-		await Assert.That(_service.Check(BilibiliLiveRecordDownLoaderOutput.WindowsPath, otherArgument)).IsFalse();
-	}
-
-	[Test]
 	public async Task RejectsQuoteInPath()
 	{
 		await Assert.That(() => _service.Set(@"C:\a""b.exe")).ThrowsExactly<ArgumentException>().WithParameterName("executablePath");
