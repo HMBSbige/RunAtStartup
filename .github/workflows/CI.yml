@@ -5,6 +5,7 @@ on:
       - master
       - renovate/**
   pull_request:
+  workflow_call:
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: 1
   DOTNET_NOLOGO: 1

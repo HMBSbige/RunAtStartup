@@ -12,43 +12,11 @@ permissions:
   contents: read
 
 jobs:
-  dotnet-format:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.NET_VERSION }}
-      - run: dotnet format -v diag --verify-no-changes
-
-  dotnet-test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-          - macos-latest
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: ${{ env.NET_VERSION }}
-      - run: dotnet test -c Release
-      - name: Upload test reports
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: test-reports-${{ matrix.os }}
-          path: artifacts/test/**/*-report.html
+  ci:
+    uses: ./.github/workflows/CI.yml
 
   release:
-    needs: [dotnet-format, dotnet-test]
+    needs: ci
     runs-on: ubuntu-latest
     permissions:
       id-token: write
